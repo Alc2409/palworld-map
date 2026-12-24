@@ -67,17 +67,20 @@ class PalworldMapPage extends Page
                 throw new \RuntimeException('REST_API_PORT or ADMIN_PASSWORD is missing.');
             }
 
-            $response = Http::acceptJson()->timeout(8)->withBasicAuth('admin', $password)
-                ->get("http://{$ip}:{$port}/v1/api/players")->throw();
-            $data = $response->json();
+            $data = Http::acceptJson()->timeout(8)->withBasicAuth('admin', $password)
+                ->get("http://{$ip}:{$port}/v1/api/players")->throw()->json();
             $data = is_array($data) && isset($data['players']) ? $data['players'] : $data;
 
             $this->players = is_array($data) ? array_values(array_map(static fn ($player) => [
-                'name' => (string) ($player['name'] ?? 'Jogador'),
+                'name' => (string) ($player['name'] ?? 'Player'),
+                'accountName' => (string) ($player['accountName'] ?? ''),
+                'playerId' => (string) ($player['playerId'] ?? ''),
+                'userId' => (string) ($player['userId'] ?? ''),
                 'x' => (float) ($player['location_x'] ?? 0),
                 'y' => (float) ($player['location_y'] ?? 0),
                 'level' => (int) ($player['level'] ?? 0),
                 'ping' => (float) ($player['ping'] ?? 0),
+                'buildingCount' => array_key_exists('building_count', $player) ? (int) $player['building_count'] : null,
             ], $data)) : [];
             $this->updatedAt = now()->format('H:i:s');
         } catch (\Throwable $exception) {
