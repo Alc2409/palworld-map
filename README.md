@@ -11,8 +11,7 @@ A standalone Pelican plugin that displays connected Palworld players on a live P
 - The Pelican server allocation must have a reachable IP or alias. If the allocation IP is `0.0.0.0`, configure the public address as the allocation alias.
 - PHP/Laravel HTTP client support, already included in a normal Pelican installation.
 
-The plugin does not require Player Counter, PalDefender, RCON, Discord, or an external database. Player Counter can remain installed independently.
-
+The plugin does not require PalDefender, RCON, Discord, or an external database. 
 ## Features
 
 - Separate **Palworld Map** navigation page in the server panel.
@@ -25,7 +24,15 @@ The plugin does not require Player Counter, PalDefender, RCON, Discord, or an ex
 - Player cards below the map make players at the same location easy to identify.
 - The REST API password is never sent to the browser.
 
-## Installation
+## Direct import in Pelican
+
+Use the Pelican panel plugin importer and paste this direct package URL:
+
+`https://github.com/Alc2409/palworld-map/releases/download/v1.0.2/palworld-map-v1.0.2.zip`
+
+After importing, click **Install** in the plugin list. The import URL points to a complete plugin package and does not require a GitHub login.
+
+## Manual installation
 
 1. Download the latest ZIP from the direct link below.
 2. Extract the archive and copy the plugin folder to:
@@ -64,7 +71,7 @@ The plugin uses the allocation alias when configured, which is useful when Wings
 
 ## Updating
 
-The plugin has no database migrations. To update it:
+The plugin has no database migrations. The manifest includes an `update_url`, so Pelican can check for new versions and show the **Update** button in the plugin list. To update it manually:
 
 1. Back up the current `palworld-live-map` directory.
 2. Download the newest release ZIP.
@@ -77,12 +84,13 @@ Updating the plugin does not restart Palworld containers, Wings, the Pelican con
 
 ## Download
 
-- Latest source ZIP: [Download from the main branch](https://github.com/Alc2409/palworld-map/archive/refs/heads/master.zip)
+- Direct import/download package: [Palworld Map v1.0.2](https://github.com/Alc2409/palworld-map/releases/download/v1.0.2/palworld-map-v1.0.2.zip)
 - Releases: [GitHub Releases](https://github.com/Alc2409/palworld-map/releases)
+- Automatic update manifest: [update.json](https://raw.githubusercontent.com/Alc2409/palworld-map/master/update.json)
 
 ## API and future extensions
 
-The first version uses the official Palworld REST API player endpoint. PalDefender data, guilds, bases, and richer map layers can be added later without changing Player Counter.
+The first version uses the official Palworld REST API player endpoint. PalDefender data, guilds, bases, and richer map layers can be added later as optional integrations.
 
 - [Palworld REST API documentation](https://docs.palworldgame.com/api/rest-api/players/)
 - [Pelican](https://pelican.dev/)
