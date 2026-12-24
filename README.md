@@ -77,7 +77,7 @@ Updating the plugin does not restart Palworld containers, Wings, the Pelican con
 
 ## Download
 
-- Latest source ZIP: [Download from the main branch](https://github.com/Alc2409/palworld-map/archive/refs/heads/main.zip)
+- Latest source ZIP: [Download from the main branch](https://github.com/Alc2409/palworld-map/archive/refs/heads/master.zip)
 - Releases: [GitHub Releases](https://github.com/Alc2409/palworld-map/releases)
 
 ## API and future extensions
