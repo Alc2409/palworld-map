@@ -58,11 +58,13 @@ class PalworldMapPage extends Page
             }
 
             $port = (int) $allocation->port;
-            $portValue = $server->variables()->where('env_variable', 'REST_API_PORT')->first()?->server_value;
+            $portVariable = $server->variables()->where('env_variable', 'REST_API_PORT')->first();
+            $portValue = $portVariable?->server_value ?: $portVariable?->default_value;
             if ($portValue !== null && is_numeric($portValue)) {
                 $port = (int) $portValue;
             }
-            $password = $server->variables()->where('env_variable', 'ADMIN_PASSWORD')->first()?->server_value;
+            $passwordVariable = $server->variables()->where('env_variable', 'ADMIN_PASSWORD')->first();
+            $password = $passwordVariable?->server_value ?: $passwordVariable?->default_value;
             if (!$port || !$password) {
                 throw new \RuntimeException('REST_API_PORT or ADMIN_PASSWORD is missing.');
             }
@@ -80,6 +82,7 @@ class PalworldMapPage extends Page
                 'y' => (float) ($player['location_y'] ?? 0),
                 'level' => (int) ($player['level'] ?? 0),
                 'ping' => (float) ($player['ping'] ?? 0),
+                'pingDisplay' => number_format(min(999.9, max(0, (float) ($player['ping'] ?? 0))), 1, '.', ''),
                 'buildingCount' => array_key_exists('building_count', $player) ? (int) $player['building_count'] : null,
             ], $data)) : [];
             $this->updatedAt = now()->format('H:i:s');
