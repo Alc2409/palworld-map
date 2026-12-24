@@ -1,6 +1,6 @@
 # Palworld Map
 
-A standalone Pelican plugin that displays connected Palworld players on a live Palpagos Islands map using the Palworld REST API.
+A standalone Pelican plugin that displays connected Palworld players on a live Palpagos Islands map using the Palworld REST API. It is designed exclusively for Pelican Panel and does not work as a standalone plugin in other control panels.
 
 ## Requirements
 
@@ -12,6 +12,10 @@ A standalone Pelican plugin that displays connected Palworld players on a live P
 - PHP/Laravel HTTP client support, already included in a normal Pelican installation.
 
 The plugin does not require PalDefender, RCON, Discord, or an external database. 
+## Pelican-only compatibility
+
+This plugin works exclusively inside Pelican Panel. It requires the Pelican plugin system, Filament server panel, and Pelican server allocations. It cannot be installed directly into Pterodactyl, AMP, TCAdmin, LinuxGSM, or another control panel.
+
 ## Operating system compatibility
 
 The plugin is independent of the operating system used by the Palworld server. It works with Palworld servers running on Linux, Proton, or Windows, as long as the Palworld REST API is reachable from Pelican. The plugin communicates through `/v1/api/players` and does not read game files or depend on the Palworld process type.
