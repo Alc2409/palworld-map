@@ -1,8 +1,8 @@
 {
     "id": "palworld-live-map",
     "name": "Palworld Map",
-    "author": "Alcimar",
-    "version": "1.0.0",
+    "author": "Alc2409",
+    "version": "1.0.1",
     "description": "Shows connected Palworld players on a live map using the REST API.",
     "category": "plugin",
     "namespace": "Alcimar\\PalworldLiveMap",
