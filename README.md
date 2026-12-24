@@ -28,7 +28,7 @@ The plugin does not require PalDefender, RCON, Discord, or an external database.
 
 Use the Pelican panel plugin importer and paste this direct package URL:
 
-`https://github.com/Alc2409/palworld-map/releases/download/v1.0.2/palworld-map-v1.0.2.zip`
+`https://github.com/Alc2409/palworld-map/releases/latest/download/palworld-map-latest.zip`
 
 After importing, click **Install** in the plugin list. The import URL points to a complete plugin package and does not require a GitHub login.
 
@@ -84,7 +84,7 @@ Updating the plugin does not restart Palworld containers, Wings, the Pelican con
 
 ## Download
 
-- Direct import/download package: [Palworld Map v1.0.2](https://github.com/Alc2409/palworld-map/releases/download/v1.0.2/palworld-map-v1.0.2.zip)
+- Direct import/download package: [Latest Palworld Map release](https://github.com/Alc2409/palworld-map/releases/latest/download/palworld-map-latest.zip)
 - Releases: [GitHub Releases](https://github.com/Alc2409/palworld-map/releases)
 - Automatic update manifest: [update.json](https://raw.githubusercontent.com/Alc2409/palworld-map/master/update.json)
 
