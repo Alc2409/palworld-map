@@ -12,6 +12,18 @@ A standalone Pelican plugin that displays connected Palworld players on a live P
 - PHP/Laravel HTTP client support, already included in a normal Pelican installation.
 
 The plugin does not require PalDefender, RCON, Discord, or an external database. 
+## Operating system compatibility
+
+The plugin is independent of the operating system used by the Palworld server. It works with Palworld servers running on Linux, Proton, or Windows, as long as the Palworld REST API is reachable from Pelican. The plugin communicates through `/v1/api/players` and does not read game files or depend on the Palworld process type.
+
+The required conditions are:
+
+- `REST_API_PORT` and `ADMIN_PASSWORD` configured in the server variables;
+- Palworld REST API enabled;
+- REST API port reachable from Pelican;
+- a valid allocation IP or alias;
+- `location_x` and `location_y` returned by the players endpoint.
+
 ## Features
 
 - Separate **Palworld Map** navigation page in the server panel.
