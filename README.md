@@ -32,32 +32,6 @@ Use the Pelican panel plugin importer and paste this direct package URL:
 
 After importing, click **Install** in the plugin list. The import URL points to a complete plugin package and does not require a GitHub login.
 
-## Manual installation
-
-1. Download the latest ZIP from the direct link below.
-2. Extract the archive and copy the plugin folder to:
-
-   `/var/www/pelican/plugins/palworld-live-map`
-
-3. Copy the public assets into Pelican's public directory:
-
-   ```bash
-   mkdir -p /var/www/pelican/public/plugins/palworld-live-map
-   cp /var/www/pelican/plugins/palworld-live-map/public/map.js /var/www/pelican/public/plugins/palworld-live-map/map.js
-   cp /var/www/pelican/plugins/palworld-live-map/public/palpagos-map.jpg /var/www/pelican/public/plugins/palworld-live-map/palpagos-map.jpg
-   ```
-
-4. Clear the Pelican caches:
-
-   ```bash
-   cd /var/www/pelican
-   php artisan optimize:clear
-   ```
-
-5. Open a Palworld server in the Pelican panel and select **Palworld Map**.
-
-The plugin is discovered automatically from `plugin.json`; no host or container reboot is required.
-
 ## Palworld variables
 
 The Palworld server must expose these variables in its egg configuration:
