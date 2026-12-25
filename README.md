@@ -43,7 +43,7 @@ The token is stored only as a Pelican server variable. It must not be placed in 
 The easiest installation uses the latest release package:
 
 ```text
-https://github.com/Alc2409/palworld-map/releases/latest/download/palworld-map-latest.zip
+https://github.com/Alc2409/palworld-map/releases/download/v1.3.1/palworld-map-latest.zip
 ```
 
 In Pelican:
@@ -55,7 +55,7 @@ In Pelican:
 5. Click **Install** or enable the plugin.
 6. Open a Palworld server and look for **Palworld Map** in the server navigation.
 
-The URL always points to the latest GitHub release. A GitHub login is not required to download the package.
+The URL points to the validated `v1.3.1` package. A GitHub login is not required to download the package.
 
 ## Configure the official Palworld REST API
 
@@ -238,7 +238,7 @@ The release package contains the plugin manifest, PHP page, Blade view, JavaScri
 ## Links
 
 - [Latest release package](https://github.com/Alc2409/palworld-map/releases/latest)
-- [Direct import URL](https://github.com/Alc2409/palworld-map/releases/latest/download/palworld-map-latest.zip)
+- [Direct import URL](https://github.com/Alc2409/palworld-map/releases/download/v1.3.1/palworld-map-latest.zip)
 - [Automatic update manifest](https://raw.githubusercontent.com/Alc2409/palworld-map/master/update.json)
 - [Palworld REST API documentation](https://docs.palworldgame.com/api/rest-api/players/)
 - [Pelican Panel](https://pelican.dev/)
