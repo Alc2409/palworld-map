@@ -1,90 +1,148 @@
 # Palworld Map
 
-A standalone Pelican plugin that displays connected Palworld players on a live Palpagos Islands map using the Palworld REST API. It is designed exclusively for Pelican Panel and does not work as a standalone plugin in other control panels.
+Palworld Map is an independent plugin for Pelican Panel. It shows connected Palworld players on a live Palpagos Islands map and opens player details from the official Palworld REST API. When PalDefender REST API is configured, the same panel can also show inventory, equipment and Pals with visual cards.
 
-## Requirements
+The plugin works only inside Pelican Panel. It is not a standalone web application and does not install in Pterodactyl, AMP, TCAdmin, LinuxGSM or another control panel.
 
-- Pelican with the `server` panel and plugin discovery enabled.
-- A Palworld server egg. The navigation item is hidden automatically for Conan Exiles and other games.
-- Palworld REST API enabled in the server egg.
-- The server variables `REST_API_PORT` and `ADMIN_PASSWORD` configured in the Palworld server.
-- The Pelican server allocation must have a reachable IP or alias. If the allocation IP is `0.0.0.0`, configure the public address as the allocation alias.
-- PHP/Laravel HTTP client support, already included in a normal Pelican installation.
+## What is required
 
-The plugin does not require PalDefender, RCON, Discord, or an external database. 
-## Pelican-only compatibility
+The following items are required for the map:
 
-This plugin works exclusively inside Pelican Panel. It requires the Pelican plugin system, Filament server panel, and Pelican server allocations. It cannot be installed directly into Pterodactyl, AMP, TCAdmin, LinuxGSM, or another control panel.
+- Pelican Panel with the server panel and plugin importer enabled.
+- A Palworld server created in Pelican.
+- The official Palworld REST API enabled in the Palworld server.
+- `REST_API_PORT` and `ADMIN_PASSWORD` configured as server variables in Pelican.
+- The REST API address reachable from the Pelican container or host.
+- A valid server allocation IP or alias. If the allocation IP is `0.0.0.0`, configure the real address as the allocation alias.
 
-## Operating system compatibility
+The plugin does not require Player Counter, RCON, Discord, a database, or PalDefender for the basic map. The normal PHP and Laravel HTTP client support included with Pelican is enough.
 
-The plugin is independent of the operating system used by the Palworld server. It works with Palworld servers running on Linux, Proton, or Windows, as long as the Palworld REST API is reachable from Pelican. The plugin communicates through `/v1/api/players` and does not read game files or depend on the Palworld process type.
+## Install through Pelican
 
-The required conditions are:
+The easiest installation uses the latest release package:
 
-- `REST_API_PORT` and `ADMIN_PASSWORD` configured in the server variables;
-- Palworld REST API enabled;
-- REST API port reachable from Pelican;
-- a valid allocation IP or alias;
-- `location_x` and `location_y` returned by the players endpoint.
+```text
+https://github.com/Alc2409/palworld-map/releases/latest/download/palworld-map-latest.zip
+```
 
-## Features
+In Pelican:
 
-- Separate **Palworld Map** navigation page in the server panel.
-- REST API polling every 10 seconds from the Pelican backend.
-- Player name, level, ping, and X/Y coordinates.
-- Real Palpagos Islands map background.
-- Zoom up to 1200%, mouse-wheel zoom, drag navigation, and reset control.
-- Player markers become smaller relative to the map while zooming.
-- Clicking a marker or a player card highlights it, changes its color, slightly enlarges it, and moves it above overlapping names.
-- Player cards below the map make players at the same location easy to identify.
-- The REST API password is never sent to the browser.
+1. Open the administrator area.
+2. Open the plugin management or plugin importer page.
+3. Paste the URL above.
+4. Import the package.
+5. Click **Install** or enable the plugin.
+6. Open a Palworld server and look for **Palworld Map** in the server navigation.
 
-## Direct import in Pelican
+The URL always points to the latest GitHub release. A GitHub login is not required to download the package.
 
-Use the Pelican panel plugin importer and paste this direct package URL:
+## Configure the Palworld REST API
 
-`https://github.com/Alc2409/palworld-map/releases/latest/download/palworld-map-latest.zip`
+The exact location of the REST API settings depends on the Palworld server build or egg. Enable the official REST API and set an administrative password in the Palworld server configuration.
 
-After importing, click **Install** in the plugin list. The import URL points to a complete plugin package and does not require a GitHub login.
+In Pelican, confirm that the server has these variables:
 
-## Palworld variables
-
-The Palworld server must expose these variables in its egg configuration:
-
-| Variable | Purpose |
+| Variable | Value |
 | --- | --- |
-| `REST_API_PORT` | Port used by `/v1/api/players` |
-| `ADMIN_PASSWORD` | Basic Auth password for the Palworld REST API |
+| `REST_API_PORT` | The port configured for the Palworld REST API |
+| `ADMIN_PASSWORD` | The password configured for the Palworld REST API |
 
-The plugin uses the allocation alias when configured, which is useful when Wings stores the allocation IP as `0.0.0.0`.
+The API must be reachable from Pelican. Do not expose the API port directly to the public internet when a private Docker or server network can be used instead.
 
-## Updating
+After changing the Palworld REST API settings, restart that Palworld server. Then open **Palworld Map** in Pelican. The page refreshes player data every 10 seconds.
 
-The plugin has no database migrations. The manifest includes an `update_url`, so Pelican can check for new versions and show the **Update** button in the plugin list. To update it manually:
+## Optional PalDefender integration
 
-1. Back up the current `palworld-live-map` directory.
-2. Download the newest release ZIP.
-3. Replace the plugin directory.
-4. Copy `public/map.js` and `public/palpagos-map.jpg` again.
-5. Run `php artisan optimize:clear`.
-6. Refresh the browser with `Ctrl+F5` or reopen the page on mobile.
+PalDefender is optional. Without it, the plugin continues to show the official REST API data.
 
-Updating the plugin does not restart Palworld containers, Wings, the Pelican container, or the Proxmox host.
+To show inventory, weapons, armor, food and Pals:
 
-## Download
+1. Install PalDefender on the Palworld server.
+2. Enable the PalDefender REST API.
+3. Keep the PalDefender REST API on a private network whenever possible.
+4. Create a read-only token with these permissions:
+   - `REST.Players.Read`
+   - `REST.Player.Read`
+   - `REST.Items.Read`
+   - `REST.Pals.Read`
+5. Add these two variables to the same Pelican server:
 
-- Direct import/download package: [Latest Palworld Map release](https://github.com/Alc2409/palworld-map/releases/latest/download/palworld-map-latest.zip)
-- Releases: [GitHub Releases](https://github.com/Alc2409/palworld-map/releases)
-- Automatic update manifest: [update.json](https://raw.githubusercontent.com/Alc2409/palworld-map/master/update.json)
+| Variable | Example value | Purpose |
+| --- | --- | --- |
+| `PALDEFENDER_REST_URL` | `http://paldefender:17993` | Private PalDefender REST API address |
+| `PALDEFENDER_REST_TOKEN` | The read-only token | Authentication token |
 
-## API and future extensions
+Use the real private address and token for the server. Do not commit the token to GitHub, put it in the plugin files, or add it to a public README.
 
-The first version uses the official Palworld REST API player endpoint. PalDefender data, guilds, bases, and richer map layers can be added later as optional integrations.
+Restart the Palworld server after enabling PalDefender. Click a player in the map and wait for the PalDefender section to load. The plugin requests player, inventory and Pal data on demand and keeps the response in a short cache to avoid unnecessary calls.
 
+## Using the map
+
+Click a player marker or a player card below the map to select that player. The selected marker changes color, becomes slightly larger and moves above overlapping names. Click the same player again to deselect it and close the details panel.
+
+Use the map controls or the mouse wheel to zoom. Drag the map to move it. On mobile, swipe the map to move it and swipe the item or Pal rows horizontally to see the remaining cards.
+
+The details panel uses a local ID-to-icon catalog generated from public PalDB metadata. Images are loaded from the PalDB CDN. If a new game item is not in that catalog, the plugin keeps the item text and displays a small fallback marker.
+
+## Operating system support
+
+The plugin does not read game files and does not depend on the Palworld process type. It works with Palworld servers running on Linux, Proton or Windows when the REST API is reachable from Pelican.
+
+The panel itself is provided by Pelican and requires a working Filament server panel. The plugin is independent of Player Counter and other Pelican plugins.
+
+## Troubleshooting
+
+### The Palworld Map menu does not appear
+
+Confirm that the plugin is enabled, that the server panel is active, and that the server uses a Palworld egg. The page hides itself for unsupported games.
+
+### No players appear
+
+Check `REST_API_PORT`, `ADMIN_PASSWORD`, the allocation IP or alias, and network reachability from Pelican. Restart the Palworld server after changing the REST API configuration.
+
+### The page shows REST API data but not PalDefender data
+
+Confirm that `PALDEFENDER_REST_URL` and `PALDEFENDER_REST_TOKEN` were added to the same Pelican server. Check that the token has the four read permissions listed above. The PalDefender port must be reachable from the Pelican network, but it does not need to be published to the public internet.
+
+### Images or the old layout remain after an update
+
+Refresh the page with `Ctrl+F5`. On mobile, close and reopen the browser tab. Browser cache-busting is included in the plugin, but an old service worker or proxy cache can still keep an earlier JavaScript file temporarily.
+
+### The map loads but coordinates look wrong
+
+The plugin uses the `location_x` and `location_y` values returned by the official REST API. Confirm that the server is returning current player locations and that its Palworld build is compatible with the official endpoint.
+
+## Updates
+
+The plugin has no database migrations. Its update manifest is available at:
+
+```text
+https://raw.githubusercontent.com/Alc2409/palworld-map/master/update.json
+```
+
+Pelican can use the manifest to check for a new version. If updating manually:
+
+1. Back up the current `palworld-live-map` plugin directory.
+2. Import the latest release ZIP.
+3. Enable the new version.
+4. Run `php artisan optimize:clear` if the Pelican installation keeps an old view.
+5. Refresh the browser with `Ctrl+F5`.
+
+Updating the plugin does not restart Palworld servers, Wings, Pelican or Proxmox.
+
+## Project files
+
+The release package contains the plugin manifest, PHP page, Blade view, JavaScript renderer, Palpagos map image and the local PalDB icon catalog. No server IP, PalDefender URL, password or token is included.
+
+## Links
+
+- [Latest release package](https://github.com/Alc2409/palworld-map/releases/latest)
+- [Direct import URL](https://github.com/Alc2409/palworld-map/releases/latest/download/palworld-map-latest.zip)
+- [Automatic update manifest](https://raw.githubusercontent.com/Alc2409/palworld-map/master/update.json)
 - [Palworld REST API documentation](https://docs.palworldgame.com/api/rest-api/players/)
-- [Pelican](https://pelican.dev/)
+- [Pelican Panel](https://pelican.dev/)
+- [PalDB icon metadata](https://paldb.cc/id/Items_Table)
 
 ## License
 
-The plugin source code is released under the MIT License. Palworld names, artwork, and game assets belong to their respective owners. Review the rights for the bundled map image before redistributing it outside your own installation.
+The plugin source code is released under the MIT License. Palworld names, artwork and game assets belong to their respective owners. The map image and icon metadata are included or referenced for use by this plugin; review the rights of third-party assets before redistributing the package outside GitHub.
