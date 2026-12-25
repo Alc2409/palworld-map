@@ -23,6 +23,7 @@ class PalworldMapPage extends Page
     public array $players = [];
     public ?string $error = null;
     public string $updatedAt = '';
+    public ?int $serverFps = null;
 
     #[On('palworld-load-paldefender')]
     public function loadPalDefender(string $identifier, string $playerName = '', string $accountName = ''): void
@@ -113,6 +114,7 @@ class PalworldMapPage extends Page
         $server = Filament::getTenant();
         $this->players = [];
         $this->error = null;
+        $this->serverFps = null;
 
         try {
             $allocation = $server->allocation;
@@ -141,6 +143,16 @@ class PalworldMapPage extends Page
             $data = Http::acceptJson()->timeout(8)->withBasicAuth('admin', $password)
                 ->get("http://{$ip}:{$port}/v1/api/players")->throw()->json();
             $data = is_array($data) && isset($data['players']) ? $data['players'] : $data;
+
+            try {
+                $metrics = Http::acceptJson()->timeout(3)->withBasicAuth('admin', $password)
+                    ->get("http://{$ip}:{$port}/v1/api/metrics")->json();
+                $this->serverFps = isset($metrics['serverfps']) && is_numeric($metrics['serverfps'])
+                    ? max(0, (int) $metrics['serverfps'])
+                    : null;
+            } catch (\Throwable) {
+                $this->serverFps = null;
+            }
 
             $this->players = is_array($data) ? array_values(array_map(static fn ($player) => [
                 'name' => (string) ($player['name'] ?? 'Player'),

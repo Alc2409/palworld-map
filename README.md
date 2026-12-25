@@ -90,7 +90,7 @@ The Pelican container must be able to connect to the address and port. A public 
 
 ### Step 4: restart and test
 
-Restart the Palworld server after changing its API settings or password. Then open **Palworld Map** in Pelican. The map refreshes player data every 10 seconds. If no players are connected, the map shows an empty result even when the API is working.
+Restart the Palworld server after changing its API settings or password. Then open **Palworld Map** in Pelican. The map and the FPS indicator refresh every 5 seconds. If no players are connected, the map shows an empty result even when the API is working.
 
 ## Configure PalDefender step by step
 
@@ -167,6 +167,8 @@ If the map works but PalDefender says it is unavailable, the official REST API i
 Click a player marker or a player card below the map to select that player. The selected marker changes color, becomes slightly larger and moves above overlapping names. Click the same player again to deselect it and close the details panel.
 
 Use the map controls or the mouse wheel to zoom. Drag the map to move it. On mobile, swipe the map to move it and swipe the item or Pal rows horizontally to see the remaining cards.
+
+The FPS badge beside **Player Map** comes from the official `/v1/api/metrics` endpoint and displays the `serverfps` value. It is not an estimate made by the plugin. If the metrics endpoint is unavailable, the badge displays `—` while the player map continues working.
 
 The details panel uses a local ID-to-icon catalog generated from public PalDB metadata. Images are loaded from the PalDB CDN. If a new game item is not in that catalog, the plugin keeps the item text and displays a small fallback marker.
 
