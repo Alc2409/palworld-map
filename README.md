@@ -43,7 +43,7 @@ The token is stored only as a Pelican server variable. It must not be placed in 
 The easiest installation uses the latest release package:
 
 ```text
-https://github.com/Alc2409/palworld-map/releases/download/v1.3.3/palworld-map-latest.zip
+https://github.com/Alc2409/palworld-map/releases/download/v1.3.3/palworld-map-v1.3.3.zip
 ```
 
 In Pelican:
@@ -238,7 +238,7 @@ The release package contains the plugin manifest, PHP page, Blade view, JavaScri
 ## Links
 
 - [Latest release package](https://github.com/Alc2409/palworld-map/releases/latest)
-- [Direct import URL](https://github.com/Alc2409/palworld-map/releases/download/v1.3.3/palworld-map-latest.zip)
+- [Direct import URL](https://github.com/Alc2409/palworld-map/releases/download/v1.3.3/palworld-map-v1.3.3.zip)
 - [Automatic update manifest](https://raw.githubusercontent.com/Alc2409/palworld-map/master/update.json)
 - [Palworld REST API documentation](https://docs.palworldgame.com/api/rest-api/players/)
 - [Pelican Panel](https://pelican.dev/)
