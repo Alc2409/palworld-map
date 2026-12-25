@@ -17,7 +17,7 @@ The following items are required:
 - A Palworld egg that exposes the official REST API settings.
 - The official Palworld REST API enabled in the Palworld server.
 - A REST API port and administrator password configured in the Palworld server.
-- Pelican server variables named exactly `REST_API_PORT` and `ADMIN_PASSWORD`; `REST_API_HOST` is optional.
+- Pelican server variables named exactly `REST_API_PORT` and `ADMIN_PASSWORD`.
 - Network access from the Pelican container or host to the Palworld REST API address and port.
 - A valid Pelican allocation IP or alias. If the allocation IP is `0.0.0.0`, configure the real server address as the allocation alias.
 
@@ -43,7 +43,7 @@ The token is stored only as a Pelican server variable. It must not be placed in 
 The easiest installation uses the latest release package:
 
 ```text
-https://github.com/Alc2409/palworld-map/releases/download/v1.3.2/palworld-map-latest.zip
+https://github.com/Alc2409/palworld-map/releases/download/v1.3.3/palworld-map-latest.zip
 ```
 
 In Pelican:
@@ -55,7 +55,7 @@ In Pelican:
 5. Click **Install** or enable the plugin.
 6. Open a Palworld server and look for **Palworld Map** in the server navigation.
 
-The URL points to the `v1.3.2` package. A GitHub login is not required to download the package.
+The URL points to the `v1.3.3` package. A GitHub login is not required to download the package.
 
 ## Configure the official Palworld REST API
 
@@ -78,14 +78,13 @@ In the Pelican server configuration, create or edit these variables. The environ
 | Variable | Value | Example |
 | --- | --- | --- |
 | `REST_API_PORT` | The port configured for the official REST API | `8212` |
-| `REST_API_HOST` | Optional hostname or IP reachable from Pelican; when set, overrides the allocation alias/IP | Private IP or Docker DNS name |
 | `ADMIN_PASSWORD` | The same administrator password configured in Palworld | Your private password |
 
 Use the server allocation port only if that is also the REST API port. If the REST API uses another port, `REST_API_PORT` must contain the REST API port instead.
 
 ### Step 3: configure the address
 
-If `REST_API_HOST` is set for the Pelican server, the plugin uses that host. Otherwise, it uses the allocation alias when configured, then the allocation IP. If the allocation IP is `0.0.0.0`, set a real reachable address as `REST_API_HOST` or the allocation alias.
+The plugin uses the Pelican allocation alias when one is configured. Otherwise, it uses the allocation IP. If Pelican displays `0.0.0.0`, set the real reachable address in the allocation alias.
 
 The Pelican container must be able to connect to the address and port. A public browser connection is not required. A private Docker network, private LAN address or internal DNS name is preferred.
 
@@ -239,7 +238,7 @@ The release package contains the plugin manifest, PHP page, Blade view, JavaScri
 ## Links
 
 - [Latest release package](https://github.com/Alc2409/palworld-map/releases/latest)
-- [Direct import URL](https://github.com/Alc2409/palworld-map/releases/download/v1.3.2/palworld-map-latest.zip)
+- [Direct import URL](https://github.com/Alc2409/palworld-map/releases/download/v1.3.3/palworld-map-latest.zip)
 - [Automatic update manifest](https://raw.githubusercontent.com/Alc2409/palworld-map/master/update.json)
 - [Palworld REST API documentation](https://docs.palworldgame.com/api/rest-api/players/)
 - [Pelican Panel](https://pelican.dev/)

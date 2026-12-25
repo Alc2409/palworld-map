@@ -122,11 +122,9 @@ class PalworldMapPage extends Page
                 throw new \RuntimeException('Server has no allocation.');
             }
 
-            $hostVariable = $server->variables()->where('env_variable', 'REST_API_HOST')->first();
-            $host = trim((string) ($hostVariable?->server_value ?: $hostVariable?->default_value));
-            $host = $host !== '' ? $host : trim((string) ($allocation->alias ?: $allocation->ip));
-            $host = is_ipv6($host) ? "[{$host}]" : $host;
-            if (in_array($host, ['0.0.0.0', '::', '[::]'], true)) {
+            $ip = trim((string) ($allocation->alias ?: $allocation->ip));
+            $ip = is_ipv6($ip) ? "[{$ip}]" : $ip;
+            if (in_array($ip, ['0.0.0.0', '::', '[::]'], true)) {
                 throw new \RuntimeException('Allocation has no valid IP or alias.');
             }
 
@@ -143,12 +141,12 @@ class PalworldMapPage extends Page
             }
 
             $data = Http::acceptJson()->timeout(8)->withBasicAuth('admin', $password)
-                ->get("http://{$host}:{$port}/v1/api/players")->throw()->json();
+                ->get("http://{$ip}:{$port}/v1/api/players")->throw()->json();
             $data = is_array($data) && isset($data['players']) ? $data['players'] : $data;
 
             try {
                 $metrics = Http::acceptJson()->timeout(3)->withBasicAuth('admin', $password)
-                    ->get("http://{$host}:{$port}/v1/api/metrics")->json();
+                    ->get("http://{$ip}:{$port}/v1/api/metrics")->json();
                 $this->serverFps = isset($metrics['serverfps']) && is_numeric($metrics['serverfps'])
                     ? max(0, (int) $metrics['serverfps'])
                     : null;
