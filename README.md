@@ -6,16 +6,37 @@ The plugin works only inside Pelican Panel. It is not a standalone web applicati
 
 ## What is required
 
-The following items are required for the map:
+There are two levels of operation. The basic map needs only the official Palworld REST API. The PalDefender integration is optional and adds inventory, equipment and Pal data.
+
+### Requirements for the basic map
+
+The following items are required:
 
 - Pelican Panel with the server panel and plugin importer enabled.
 - A Palworld server created in Pelican.
+- A Palworld egg that exposes the official REST API settings.
 - The official Palworld REST API enabled in the Palworld server.
-- `REST_API_PORT` and `ADMIN_PASSWORD` configured as server variables in Pelican.
-- The REST API address reachable from the Pelican container or host.
-- A valid server allocation IP or alias. If the allocation IP is `0.0.0.0`, configure the real address as the allocation alias.
+- A REST API port and administrator password configured in the Palworld server.
+- Pelican server variables named exactly `REST_API_PORT` and `ADMIN_PASSWORD`.
+- Network access from the Pelican container or host to the Palworld REST API address and port.
+- A valid Pelican allocation IP or alias. If the allocation IP is `0.0.0.0`, configure the real server address as the allocation alias.
 
-The plugin does not require Player Counter, RCON, Discord, a database, or PalDefender for the basic map. The normal PHP and Laravel HTTP client support included with Pelican is enough.
+The REST API password is read by the Pelican backend. It is never sent to the browser. The browser receives only the player fields needed by the map.
+
+The plugin does not require Player Counter, RCON, Discord, a database or PalDefender for the basic map. It uses the PHP and Laravel HTTP client support already provided by a normal Pelican installation.
+
+### Additional requirements for PalDefender
+
+PalDefender is needed only for the extra cards. The PalDefender plugin must be installed on the same Palworld server whose players are being viewed. Its REST API must be enabled and reachable from Pelican through a private network address.
+
+You also need a PalDefender read-only token with these permissions:
+
+- `REST.Players.Read`
+- `REST.Player.Read`
+- `REST.Items.Read`
+- `REST.Pals.Read`
+
+The token is stored only as a Pelican server variable. It must not be placed in the plugin source, the browser, GitHub or a public README.
 
 ## Install through Pelican
 
@@ -36,45 +57,110 @@ In Pelican:
 
 The URL always points to the latest GitHub release. A GitHub login is not required to download the package.
 
-## Configure the Palworld REST API
+## Configure the official Palworld REST API
 
-The exact location of the REST API settings depends on the Palworld server build or egg. Enable the official REST API and set an administrative password in the Palworld server configuration.
+The plugin cannot discover or enable the Palworld REST API by itself. The API must be enabled in the Palworld server before the plugin can read players.
 
-In Pelican, confirm that the server has these variables:
+### Step 1: enable the API in the Palworld server
 
-| Variable | Value |
-| --- | --- |
-| `REST_API_PORT` | The port configured for the Palworld REST API |
-| `ADMIN_PASSWORD` | The password configured for the Palworld REST API |
+Open the configuration provided by the Palworld egg or by the server installation. Enable the official REST API and define an administrator password. The setting names can vary between Palworld server builds, but the resulting API must expose the official players endpoint.
 
-The API must be reachable from Pelican. Do not expose the API port directly to the public internet when a private Docker or server network can be used instead.
+The endpoint has this form:
 
-After changing the Palworld REST API settings, restart that Palworld server. Then open **Palworld Map** in Pelican. The page refreshes player data every 10 seconds.
+`http://SERVER_ADDRESS:REST_API_PORT/v1/api/players`
 
-## Optional PalDefender integration
+The endpoint requires the Palworld REST API administrator credentials. Do not paste the password into the browser or into the plugin files.
 
-PalDefender is optional. Without it, the plugin continues to show the official REST API data.
+### Step 2: create the Pelican variables
 
-To show inventory, weapons, armor, food and Pals:
+In the Pelican server configuration, create or edit these variables. The environment variable names must match exactly:
 
-1. Install PalDefender on the Palworld server.
-2. Enable the PalDefender REST API.
-3. Keep the PalDefender REST API on a private network whenever possible.
-4. Create a read-only token with these permissions:
-   - `REST.Players.Read`
-   - `REST.Player.Read`
-   - `REST.Items.Read`
-   - `REST.Pals.Read`
-5. Add these two variables to the same Pelican server:
-
-| Variable | Example value | Purpose |
+| Variable | Value | Example |
 | --- | --- | --- |
-| `PALDEFENDER_REST_URL` | `http://paldefender:17993` | Private PalDefender REST API address |
-| `PALDEFENDER_REST_TOKEN` | The read-only token | Authentication token |
+| `REST_API_PORT` | The port configured for the official REST API | `8212` |
+| `ADMIN_PASSWORD` | The same administrator password configured in Palworld | Your private password |
 
-Use the real private address and token for the server. Do not commit the token to GitHub, put it in the plugin files, or add it to a public README.
+Use the server allocation port only if that is also the REST API port. If the REST API uses another port, `REST_API_PORT` must contain the REST API port instead.
 
-Restart the Palworld server after enabling PalDefender. Click a player in the map and wait for the PalDefender section to load. The plugin requests player, inventory and Pal data on demand and keeps the response in a short cache to avoid unnecessary calls.
+### Step 3: configure the address
+
+The plugin uses the Pelican allocation alias when one is configured. Otherwise, it uses the allocation IP. If Pelican displays `0.0.0.0`, set the real reachable address in the allocation alias.
+
+The Pelican container must be able to connect to the address and port. A public browser connection is not required. A private Docker network, private LAN address or internal DNS name is preferred.
+
+### Step 4: restart and test
+
+Restart the Palworld server after changing its API settings or password. Then open **Palworld Map** in Pelican. The map refreshes player data every 10 seconds. If no players are connected, the map shows an empty result even when the API is working.
+
+## Configure PalDefender step by step
+
+PalDefender is optional. Without it, the plugin continues to show the official Palworld REST API data. PalDefender adds the visual inventory and Pal cards.
+
+### Step 1: install PalDefender
+
+Install PalDefender on the same Palworld server whose players will be displayed. Follow the PalDefender installation instructions for the server platform. The plugin does not install PalDefender, modify its files or manage its tokens.
+
+PalDefender must be active inside the Palworld server environment. Installing it on another machine does not work unless that machine can access the PalDefender REST API and the Pelican server can reach it too.
+
+### Step 2: enable the PalDefender REST API
+
+Open PalDefender's REST API configuration file. In a standard Windows-style PalDefender installation, it is located under:
+
+`Win64/PalDefender/RESTAPI/RESTConfig.json`
+
+Set the REST API to enabled and keep the configured port. The usual private port is `17993`:
+
+```json
+{
+  "Enabled": true,
+  "Port": 17993
+}
+```
+
+Keep the other existing settings from the file. Do not replace the entire file if your PalDefender version contains additional options.
+
+Restart the Palworld server after changing `RESTConfig.json`. The REST API routes use the `/v1/pdapi/` prefix.
+
+### Step 3: create a read-only token
+
+PalDefender stores REST API tokens in its `RESTAPI/Tokens/` directory. Create a token through the PalDefender token or REST API management method documented by the installed version. Give the token only these permissions:
+
+| Permission | Used for |
+| --- | --- |
+| `REST.Players.Read` | Finding the PalDefender player record |
+| `REST.Player.Read` | Reading player details |
+| `REST.Items.Read` | Reading inventory, weapons, armor and food |
+| `REST.Pals.Read` | Reading Team, Palbox and base Pals |
+
+Do not give the plugin write, command, administration or destructive permissions. Copy the generated token once and store it in a password manager or directly in the Pelican variable described below.
+
+### Step 4: configure the Pelican variables
+
+Open the variables of the same Pelican Palworld server and create these two variables exactly as written:
+
+| Variable | Value | Example |
+| --- | --- | --- |
+| `PALDEFENDER_REST_URL` | The private URL reachable from Pelican | `http://paldefender:17993` |
+| `PALDEFENDER_REST_TOKEN` | The read-only PalDefender token | Your private token |
+
+Use `http://127.0.0.1:17993` only when Pelican and PalDefender run in the same network namespace. If Palworld runs in a Docker container, `127.0.0.1` normally points to the wrong container. In that case use the PalDefender container name, private container IP or private LAN address.
+
+The PalDefender port does not need to be published on the public router. The only requirement is that the Pelican backend can reach it. This is safer than exposing port `17993` to the internet.
+
+### Step 5: restart and test PalDefender
+
+Restart the Palworld server after enabling the REST API or changing the token. Confirm that the PalDefender REST API responds inside the private network. The relevant routes are:
+
+```text
+GET /v1/pdapi/players
+GET /v1/pdapi/player/PLAYER_ID
+GET /v1/pdapi/items/PLAYER_ID
+GET /v1/pdapi/pals/PLAYER_ID
+```
+
+Open **Palworld Map** in Pelican and click a connected player. The plugin first resolves the player and then requests player, items and Pals in parallel. The result is cached for 10 seconds. The browser receives sanitized data; IP fields and tokens are removed before the response reaches the page.
+
+If the map works but PalDefender says it is unavailable, the official REST API is working and only the PalDefender URL, token, permissions or network path needs checking.
 
 ## Using the map
 
@@ -102,7 +188,20 @@ Check `REST_API_PORT`, `ADMIN_PASSWORD`, the allocation IP or alias, and network
 
 ### The page shows REST API data but not PalDefender data
 
-Confirm that `PALDEFENDER_REST_URL` and `PALDEFENDER_REST_TOKEN` were added to the same Pelican server. Check that the token has the four read permissions listed above. The PalDefender port must be reachable from the Pelican network, but it does not need to be published to the public internet.
+Check the problem in this order:
+
+1. Confirm that PalDefender is installed on the same Palworld server or on a reachable private host.
+2. Confirm that `Enabled` is `true` in `RESTConfig.json`.
+3. Confirm that PalDefender was restarted after editing the configuration.
+4. Confirm that `PALDEFENDER_REST_URL` and `PALDEFENDER_REST_TOKEN` were added to the same Pelican server.
+5. Confirm that the URL includes the correct port and does not contain a duplicated `/v1/pdapi` path.
+6. Confirm that the token has all four read permissions and has not expired or been revoked.
+7. Confirm that Pelican can reach the private address and port. A port published to the public internet is not required.
+8. Click a player who is currently online. The plugin cannot show live inventory for a player that PalDefender cannot identify.
+
+The standard PalDefender API address is `http://127.0.0.1:17993` from the PalDefender host. That address is not automatically correct for Pelican when Pelican and Palworld run in different containers. Use the container name, private container IP or private LAN address that Pelican can resolve.
+
+If only some cards are empty, the PalDefender response may contain an ID that is not present in the current public icon catalog. The plugin still shows the ID and count and uses a fallback visual marker.
 
 ### Images or the old layout remain after an update
 
